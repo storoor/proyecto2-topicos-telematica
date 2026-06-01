@@ -1,0 +1,25 @@
+{
+  "_comentario": "Configuración del ControllerASG — editar antes de desplegar en AWS",
+
+  "region": "us-east-1",
+
+  "ami_id": "ami-XXXXXXXXXXXXXXXX",
+  "key_name": "vockey",
+  "security_group_id": "sg-XXXXXXXXXXXXXXXX",
+  "subnet_id": "subnet-XXXXXXXXXXXXXXXX",
+
+  "min_instances": 2,
+  "max_instances": 5,
+
+  "scale_up_threshold": 70,
+  "scale_down_threshold": 30,
+
+  "check_interval": 30,
+  "cooldown_seconds": 60,
+
+  "grpc_port": 50051,
+
+  "monitor_s_ip": "AUTO",
+
+  "_nota_monitor_s_ip": "Si es AUTO, main.py detecta la IP privada EC2 automáticamente. En local, ponla manualmente ej: '127.0.0.1'"
+}

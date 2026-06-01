@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package monitor;
+
+service MonitorService {
+  rpc Ping (PingRequest) returns (PongResponse);
+  rpc GetMetrics (MetricsRequest) returns (MetricsResponse);
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Deregister (DeregisterRequest) returns (DeregisterResponse);
+}
+
+message PingRequest {}
+
+message PongResponse {
+  bool alive = 1;
+}
+
+message MetricsRequest {}
+
+message MetricsResponse {
+  float cpu_load = 1;
+  string instance_id = 2;
+}
+
+message RegisterRequest {
+  string monitor_s_ip = 1;
+  int32 port = 2;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DeregisterRequest {
+  string instance_id = 1;
+}
+
+message DeregisterResponse {
+  bool success = 1;
+  string message = 2;
+}
