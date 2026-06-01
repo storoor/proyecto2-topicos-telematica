@@ -26,8 +26,8 @@ def start_monitor_c(port: int, instance_id: str):
     print(f"[test] Iniciando MonitorC en puerto {port} (id: {instance_id})")
     p = subprocess.Popen(
         [PYTHON, "-m", "monitor_server.monitor_c",
-         "--port", str(port),
-         "--instance-id", instance_id],
+            "--port", str(port),
+            "--instance-id", instance_id],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT
     )
@@ -63,9 +63,9 @@ def main():
     print("[test] Iniciando MonitorS + ControllerASG en modo local...")
     main_proc = subprocess.Popen(
         [PYTHON, "main.py",
-         "--mode", "local",
-         "--interval", "5",
-         "--instances"] + instances_arg
+            "--mode", "local",
+            "--interval", "5",
+            "--instances"] + instances_arg
     )
     procs.append(main_proc)
 
